@@ -1,1 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frohe Weihnachtszeit!</title>
+    <style>
+        body {
+            background-color: #0b1d3a;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
 
+        h1 {
+            color: #ffdd57;
+            text-shadow: 0 0 10px rgba(255, 221, 87, 0.6);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        /* Text, der unter dem Titel erscheint */
+        #message-box {
+            font-size: 1.2rem;
+            color: #a8dadc;
+            margin-bottom: 25px;
+            height: 30px;
+            text-align: center;
+        }
+
+        .scene {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Stern auf der Spitze */
+        .star {
+            font-size: 40px;
+            color: #ffd700;
+            text-shadow: 0 0 15px #ffd700;
+            margin-bottom: -10px;
+            z-index: 10;
+            cursor: pointer;
+            animation: glow 1.5s infinite alternate;
+            transition: transform 0.2s;
+        }
+
+        .star:hover {
+            transform: scale(1.3);
+        }
+
+        /* Weihnachtsbaum Dreiecke */
+        .tree-part {
+            width: 0;
+            height: 0;
+            border-left: solid transparent;
+            border-right: solid transparent;
+            border-bottom: solid;
+        }
+
+        .tree-top {
+            border-left-width: 50px;
+            border-right-width: 50px;
+            border-bottom-width: 90px;
+            border-bottom-color: #2d6a4f;
+        }
+
+        .tree-middle {
+            border-left-width: 80px;
+            border-right-width: 80px;
+            border-bottom-width: 110px;
+            border-bottom-color: #1b4332;
+            margin-top: -30px;
+        }
+
+        .tree-bottom {
+            border-left-width: 110px;
+            border-right-width: 110px;
+            border-bottom-width: 130px;
+            border-bottom-color: #081c15;
+            margin-top: -35px;
+        }
+
+        /* Baumstamm */
+        .trunk {
+            width: 30px;
+            height: 40px;
+            background-color: #6f4e37;
+            margin-top: -5px;
+        }
+
+        /* Geschenke unter dem Baum */
+        .gifts {
+            display: flex;
+            gap: 15px;
+            margin-top: -10px;
+            z-index: 5;
+        }
+
+        .gift {
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .gift:hover {
+            transform: scale(1.1);
+        }
+
+        .gift-1 {
+            width: 50px;
+            height: 40px;
+            background-color: #e63946;
+        }
+
+        .gift-2 {
+            width: 40px;
+            height: 50px;
+            background-color: #457b9d;
+        }
+
+        /* Schleifen / Bänder auf den Geschenken (Kreuz-Band) */
+        .gift::before {
+            content: '';
+            position: absolute;
+            background-color: #ffb703;
+        }
+
+        /* Senkrechtes Band */
+        .gift-1::before {
+            left: 20px;
+            top: 0;
+            width: 10px;
+            height: 40px;
+        }
+
+        .gift-2::before {
+            left: 15px;
+            top: 0;
+            width: 10px;
+            height: 50px;
+        }
+
+        /* Waagerechtes Band als zusätzliches Pseudo-Element (.after) */
+        .gift::after {
+            content: '';
+            position: absolute;
+            background-color: #ffb703;
+        }
+
+        .gift-1::after {
+            left: 0;
+            top: 15px;
+            width: 50px;
+            height: 10px;
+        }
+
+        .gift-2::after {
+            left: 0;
+            top: 20px;
+            width: 40px;
+            height: 10px;
+        }
+
+        @keyframes glow {
+            from { transform: scale(1); text-shadow: 0 0 10px #ffd700; }
+            to { transform: scale(1.1); text-shadow: 0 0 20px #ffae00; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Hallo Papa!?</h1>
+    <!-- Hier erscheint der Text beim Klick -->
+    <div id="message-box"></div>
+
+    <div class="scene">
+        <div class="star" id="star">★</div>
+        <div class="tree-part tree-top"></div>
+        <div class="tree-part tree-middle"></div>
+        <div class="tree-part tree-bottom"></div>
+        <div class="trunk"></div>
+        
+        <div class="gifts">
+            <div class="gift gift-1" id="gift-1"></div>
+            <div class="gift gift-2" id="gift-2"></div>
+        </div>
+    </div>
+
+    <script>
+        const messageBox = document.getElementById('message-box');
+        const star = document.getElementById('star');
+        const gift1 = document.getElementById('gift-1');
+        const gift2 = document.getElementById('gift-2');
+
+        star.addEventListener('click', () => {
+            messageBox.textContent = "✨Ich wünsche dir eine wunderbare Weihnachtszeit!";
+        });
+
+        gift1.addEventListener('click', () => {
+            messageBox.textContent = "🎁 Du bist super toll!";
+        });
+
+        gift2.addEventListener('click', () => {
+            messageBox.textContent = "🎁 Lieber Papa ich habe dich gaaanz dolll lieb!";
+        });
+    </script>
+
+</body>
+</html>
